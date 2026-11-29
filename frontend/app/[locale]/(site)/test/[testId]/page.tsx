@@ -1,3 +1,4 @@
+import { ApiError } from '@/lib/api';
 import { getTranslations } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { Clock, ListChecks, Minus, Plus } from 'lucide-react';
@@ -14,7 +15,10 @@ export default async function TestInstructionsPage({
   const { locale, testId } = await params;
   const t = await getTranslations('testSeries');
 
-  const test = await testSeriesService.test(testId).catch(() => null);
+  const test = await testSeriesService.test(testId).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
   if (!test) notFound();
 
   const title = pickLocalized(test.titleEn, test.titleHi, locale);

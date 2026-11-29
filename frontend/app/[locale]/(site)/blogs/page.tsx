@@ -6,7 +6,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 export default async function BlogsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations('blogs');
-  const result = await blogsService.list(locale, 1, 24).catch(() => null);
+  const result = await blogsService.list(locale, 1, 24);
 
   return (
     <div className="container py-10">

@@ -1,3 +1,4 @@
+import { ApiError } from '@/lib/api';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { blogsService } from '@/services/content.service';
@@ -9,7 +10,10 @@ export default async function BlogDetailPage({
 }) {
   const { locale, slug } = await params;
   const t = await getTranslations('blogs');
-  const blog = await blogsService.get(slug, locale).catch(() => null);
+  const blog = await blogsService.get(slug, locale).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
   if (!blog) notFound();
 
   return (

@@ -8,7 +8,7 @@ import { pickLocalized } from '@/lib/i18n-content';
 export default async function VideosPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations('videos');
-  const videos = await videosService.list().catch(() => null);
+  const videos = await videosService.list();
 
   return (
     <div className="container py-10">

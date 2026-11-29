@@ -1,3 +1,4 @@
+import { ApiError } from '@/lib/api';
 import { notFound } from 'next/navigation';
 import { currentAffairsService } from '@/services/content.service';
 
@@ -7,7 +8,10 @@ export default async function CurrentAffairDetailPage({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
-  const item = await currentAffairsService.get(id, locale).catch(() => null);
+  const item = await currentAffairsService.get(id, locale).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
   if (!item) notFound();
 
   return (

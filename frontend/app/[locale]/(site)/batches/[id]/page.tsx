@@ -1,3 +1,4 @@
+import { ApiError } from '@/lib/api';
 import { notFound } from 'next/navigation';
 import { batchesService } from '@/services/content.service';
 import { pickLocalized } from '@/lib/i18n-content';
@@ -10,7 +11,10 @@ export default async function BatchDetailPage({
   params: Promise<{ locale: string; id: string }>;
 }) {
   const { locale, id } = await params;
-  const batch = await batchesService.get(id).catch(() => null);
+  const batch = await batchesService.get(id).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
   if (!batch) notFound();
 
   const title = pickLocalized(batch.titleEn, batch.titleHi, locale);

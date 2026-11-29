@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 
 export default async function NotesPage() {
   const t = await getTranslations('notes');
-  const volumes = await noteVolumesService.list().catch(() => null);
+  const volumes = await noteVolumesService.list();
 
   return (
     <div className="container py-10">

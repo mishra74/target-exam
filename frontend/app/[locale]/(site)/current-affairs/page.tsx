@@ -7,7 +7,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 export default async function CurrentAffairsPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const t = await getTranslations('currentAffairs');
-  const result = await currentAffairsService.list(locale, 1, 30).catch(() => null);
+  const result = await currentAffairsService.list(locale, 1, 30);
 
   return (
     <div className="container max-w-3xl py-10">

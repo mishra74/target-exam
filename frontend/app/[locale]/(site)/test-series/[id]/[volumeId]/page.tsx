@@ -28,7 +28,7 @@ export default async function TestVolumeSetsPage({
   const { locale, volumeId } = await params;
   const t = await getTranslations('testSeries');
 
-  const tests = await testSeriesService.testsInVolume(volumeId).catch(() => null);
+  const tests = await testSeriesService.testsInVolume(volumeId);
   if (!tests) notFound();
 
   return (

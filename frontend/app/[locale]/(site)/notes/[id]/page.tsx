@@ -1,3 +1,4 @@
+import { ApiError } from '@/lib/api';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { FileText } from 'lucide-react';
@@ -13,7 +14,10 @@ export default async function NoteVolumeDetailPage({
 }) {
   const { locale, id } = await params;
   const t = await getTranslations('notes');
-  const volume = await noteVolumesService.get(id).catch(() => null);
+  const volume = await noteVolumesService.get(id).catch((error: unknown) => {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  });
   if (!volume) notFound();
 
   const title = pickLocalized(volume.titleEn, volume.titleHi, locale);

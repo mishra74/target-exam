@@ -20,7 +20,7 @@ export default async function TestSeriesDetailPage({
 
   const series = await testSeriesService.get(id).catch((err) => {
     if (err instanceof ApiError && err.status === 404) notFound();
-    return null;
+    throw err;
   });
 
   if (!series) notFound();

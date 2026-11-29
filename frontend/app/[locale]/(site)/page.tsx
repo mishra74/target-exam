@@ -14,9 +14,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
   const common = await getTranslations('common');
 
   const [testSeries, blogs, currentAffairs] = await Promise.all([
-    testSeriesService.list(1, 6).catch(() => null),
-    blogsService.list(locale, 1, 3).catch(() => null),
-    currentAffairsService.list(locale, 1, 3).catch(() => null),
+    testSeriesService.list(1, 6),
+    blogsService.list(locale, 1, 3),
+    currentAffairsService.list(locale, 1, 3),
   ]);
 
   return (

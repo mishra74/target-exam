@@ -24,6 +24,8 @@ const NAV_LINKS = [
   { href: '/dashboard', key: 'dashboard' },
   { href: '/my-exams', key: 'myExams' },
   { href: '/practice', key: 'practice' },
+  { href: '/typing', key: 'typing' },
+  { href: '/tutor', key: 'tutor' },
   { href: '/live-tests', key: 'liveTests' },
   { href: '/current-affairs', key: 'currentAffairs' },
   { href: '/notes', key: 'notes' },

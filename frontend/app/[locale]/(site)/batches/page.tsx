@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 
 export default async function BatchesPage() {
   const t = await getTranslations('batches');
-  const result = await batchesService.list(1, 24).catch(() => null);
+  const result = await batchesService.list(1, 24);
 
   return (
     <div className="container py-10">

@@ -5,7 +5,7 @@ import { EmptyState } from '@/components/shared/empty-state';
 
 export default async function TestSeriesListPage() {
   const t = await getTranslations('testSeries');
-  const result = await testSeriesService.list(1, 24).catch(() => null);
+  const result = await testSeriesService.list(1, 24);
 
   return (
     <div className="container py-10">
