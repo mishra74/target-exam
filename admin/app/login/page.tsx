@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
-import { ShieldCheck } from 'lucide-react';
+import { AdminBrand } from '@/components/layout/admin-brand';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -37,12 +36,7 @@ export default function AdminLoginPage() {
     <div className="flex min-h-screen items-center justify-center bg-secondary/40 px-4">
       <Card className="w-full max-w-sm">
         <CardContent className="pt-8">
-          <div className="mb-6 flex flex-col items-center gap-2">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
-            <h1 className="text-lg font-bold">Test Mela Admin</h1>
-          </div>
+          <h1 className="mb-6 text-lg"><AdminBrand stacked /></h1>
           <form onSubmit={onSubmit} className="space-y-4">
             <div className="space-y-1.5">
               <Label htmlFor="email">Email</Label>

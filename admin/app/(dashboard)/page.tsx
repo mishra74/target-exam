@@ -19,7 +19,7 @@ const TILES = [
 export default function OverviewPage() {
   return (
     <div>
-      <PageHeader title="Overview" description="Manage Test Mela's content, users and commerce." />
+      <PageHeader title="Overview" description="Manage Target ExamTak’s content, users and commerce." />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {TILES.map((tile) => (
           <Link

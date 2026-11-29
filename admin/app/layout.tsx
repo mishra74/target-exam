@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
 import { Toaster } from 'sonner';
 import { AuthProvider } from '@/hooks/use-auth';
+import '../../brand/theme.css';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: { default: 'Test Mela Admin', template: '%s | Test Mela Admin' },
-  description: 'Content and operations console for Test Mela.',
+  title: { default: 'Target ExamTak Admin', template: '%s | Target ExamTak Admin' },
+  description: 'Content and operations console for Target ExamTak.',
+  icons: { icon: '/logo.png' },
   robots: { index: false, follow: false },
 };
 

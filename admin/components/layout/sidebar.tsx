@@ -14,18 +14,19 @@ import {
   Layers,
   Newspaper,
   Radio,
-  ShieldCheck,
   Ticket,
   Users,
   Video,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { AdminBrand } from './admin-brand';
 
 const NAV = [
   { href: '/', label: 'Overview', icon: LayoutDashboard },
   { href: '/users', label: 'Users', icon: Users },
   { href: '/catalog/subjects', label: 'Subjects & Topics', icon: Layers },
   { href: '/catalog/courses', label: 'Courses', icon: GraduationCap },
+  { href: '/typing', label: 'Typing Courses', icon: BookOpen },
   { href: '/questions', label: 'Question Bank', icon: HelpCircle },
   { href: '/test-series', label: 'Test Series', icon: BookOpen },
   { href: '/batches', label: 'Batches', icon: Users },
@@ -46,11 +47,8 @@ export function Sidebar() {
 
   return (
     <aside className="hidden w-64 shrink-0 border-r border-border bg-card lg:block">
-      <div className="flex h-16 items-center gap-2 border-b border-border px-5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <ShieldCheck className="h-4 w-4" />
-        </span>
-        <span className="font-bold">Test Mela Admin</span>
+      <div className="flex h-16 items-center border-b border-border border-t-2 border-t-accent px-5">
+        <AdminBrand />
       </div>
       <nav className="space-y-0.5 p-3">
         {NAV.map((item) => {
