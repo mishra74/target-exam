@@ -57,7 +57,7 @@ export function PurchaseButton({
         key: order.keyId,
         amount: Math.round(order.amount * 100),
         currency: order.currency,
-        name: 'Test Mela',
+        name: 'Target ExamTak',
         description: itemType.replace('_', ' '),
         order_id: order.orderId,
         prefill: { name: user?.name, email: user?.email, contact: user?.phone ?? undefined },

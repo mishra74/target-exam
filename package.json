@@ -3,15 +3,15 @@
   "private": true,
   "version": "1.0.0",
   "workspaces": [
-    "backend",
+    "target-exam-backend-",
     "frontend",
     "admin"
   ],
   "scripts": {
-    "dev:backend": "npm run start:dev -w backend",
+    "dev:backend": "npm run dev -w backend",
     "dev:frontend": "npm run dev -w frontend",
     "dev:admin": "npm run dev -w admin",
-    "build:backend": "npm run build -w backend",
+    "build:backend": "npm run check:syntax -w backend && npm run prisma:generate -w backend",
     "build:frontend": "npm run build -w frontend",
     "build:admin": "npm run build -w admin",
     "build": "npm run build:backend && npm run build:frontend && npm run build:admin",
@@ -29,7 +29,6 @@
     "concurrently": "^9.1.0"
   },
   "dependencies": {
-    "@nestjs/cli": "^12.0.8",
     "typescript": "^5.9.3"
   }
 }

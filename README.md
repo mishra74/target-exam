@@ -1,21 +1,21 @@
-# Test Mela
+# Target Exam Tak
 
-A UPSC / state-PCS test-prep platform: Next.js student app, a separate Next.js admin console, and a NestJS + Prisma + MySQL API. Bilingual (English/Hindi) throughout, with a server-authoritative test engine (scoring, timers and negative marking are computed on the backend — the client can never influence a result).
+A UPSC / state-PCS test-prep platform: Next.js student app, a separate Next.js admin console, and a plain Express + Prisma + MySQL API. Bilingual (English/Hindi) throughout, with a server-authoritative test engine (scoring, timers and negative marking are computed on the backend — the client can never influence a result).
 
 ## Stack
 
-- **Backend** — NestJS, TypeScript, Prisma ORM, MySQL, JWT auth (access token + httpOnly refresh cookie), Razorpay-ready payments
+- **Backend** (`/target-exam-backend-`) — Express 4, JavaScript, Prisma ORM, MySQL, JWT auth, role-based authorization, scheduled jobs, and Razorpay payments
 - **Frontend** (`/frontend`) — Next.js 15 App Router, TypeScript, Tailwind CSS, shadcn-style components, `next-intl` (EN/HI)
 - **Admin** (`/admin`) — Next.js 15 App Router, TypeScript, Tailwind CSS — separate app, same API, `ADMIN`-role only
 
 ## 1. Requirements
 
-- Node.js 20+ and npm 10+
+- Node.js 22+ and npm 10+
 - Docker Desktop (for local MySQL) — or your own MySQL 8 server
 
 ## 2. Install
 
-From the repo root (an npm workspace covering `backend`, `frontend`, `admin`):
+From the repo root (the backend workspace is named `backend` and lives in `target-exam-backend-`):
 
 ```bash
 npm install
@@ -23,11 +23,11 @@ npm install
 
 ## 3. Environment variables
 
-Copy the example env file to the root and to `backend/` (the backend loads `backend/.env`; the root copy is for `docker compose` and reference):
+Create each env file from its example if it does not already exist. The backend loads `target-exam-backend-/.env`.
 
 ```bash
 cp .env.example .env
-cp .env.example backend/.env
+cp target-exam-backend-/.env.example target-exam-backend-/.env
 ```
 
 Also create `frontend/.env.local` and `admin/.env.local`:
@@ -37,14 +37,14 @@ echo "NEXT_PUBLIC_API_URL=http://localhost:4100/api" > frontend/.env.local
 echo "NEXT_PUBLIC_ADMIN_API_URL=http://localhost:4100/api" > admin/.env.local
 ```
 
-(Ports: the API listens on `PORT` from `.env`, default `4100`. If that port is already in use on your machine, change `PORT` in `.env`/`backend/.env` and the `NEXT_PUBLIC_*_API_URL` values above to match.)
+(The API defaults to port `4100`. If you change `PORT` in `target-exam-backend-/.env`, update both `NEXT_PUBLIC_*_API_URL` values to match.)
 
 See `.env.example` for every variable, including:
 
 - `DATABASE_URL` — MySQL connection string
 - `JWT_ACCESS_SECRET` / `JWT_REFRESH_SECRET` — set these to long random strings before anything beyond local dev
 - `RAZORPAY_KEY_ID` / `RAZORPAY_KEY_SECRET` / `RAZORPAY_WEBHOOK_SECRET` — leave blank in dev; free items still work, paid checkout requires real keys
-- `NOTIFICATION_TRANSPORT` — `console` (default) logs OTPs/emails to the backend console instead of sending them; switch to `smtp` and fill `SMTP_*` to send real email
+- Email and SMS require a configured delivery adapter. See the [backend setup notes](target-exam-backend-/README.md).
 
 ## 4. MySQL setup (Docker)
 
@@ -52,15 +52,15 @@ See `.env.example` for every variable, including:
 npm run db:up
 ```
 
-This starts MySQL 8 on `localhost:3306` (root password `root`, database `test_mela`) and Adminer at `http://localhost:8080` for browsing the database. Stop it with `npm run db:down`.
+This starts MySQL 8 on `localhost:3307` (root password `root`, database `test_mela`) and Adminer at `http://localhost:8080`. Use the matching `DATABASE_URL` from the root env example in `target-exam-backend-/.env` when using Docker. Stop it with `npm run db:down`.
 
 If you'd rather use your own MySQL server, just point `DATABASE_URL` at it — the app doesn't require Docker specifically, only a MySQL 8+ database. Note: Prisma Migrate needs a user with `CREATE DATABASE` privileges (for its shadow database), which is why local dev uses `root`; use a least-privilege user in production.
 
 ## 5. Prisma migration & seed
 
 ```bash
-npm run prisma:migrate   # applies backend/prisma/schema.prisma
-npm run prisma:seed      # creates demo data (see below)
+npm run prisma:migrate   # applies MySQL migrations for development
+npm run prisma:seed      # optional, creates demo data (see below)
 ```
 
 Seed data includes:
@@ -75,7 +75,7 @@ Seed data includes:
 Each in its own terminal (or use the root scripts):
 
 ```bash
-npm run dev:backend    # NestJS API — http://localhost:4100/api
+npm run dev:backend    # Express API — http://localhost:4100/api
 npm run dev:frontend   # Student app — http://localhost:3000
 npm run dev:admin      # Admin console — http://localhost:3002
 ```
@@ -90,7 +90,17 @@ npm run build   # builds backend, frontend, and admin in sequence
 
 Or individually: `npm run build:backend`, `npm run build:frontend`, `npm run build:admin`.
 
-To run the built backend: `cd backend && npm run start:prod` (after `npm run prisma:deploy` against your production database). The frontend/admin apps run with `npm start` in their own directories after `next build`.
+Deploy API migrations with `npm run prisma:deploy -w backend`, then start Express with `npm run start:prod -w backend`. The frontend/admin apps run with `npm start` in their own directories after `next build`.
+
+Backend unit/smoke tests run with `npm test -w backend`. Database-backed API tests run with `npm run test:e2e -w backend` after configuring and seeding a local test database.
+
+## Typing tests
+
+In the admin console, open **Typing Courses** to enter an English or Hindi passage, set the duration, qualifying WPM and minimum correct words, and publish the course. Students can start published tests from **Typing Tests** and see their saved results. The API computes WPM over the configured test duration and requires both thresholds for qualification.
+
+## AI tutor
+
+Signed-in students can open **AI Tutor** for blackboard lessons or practical walkthroughs with instrument labels. The site language determines the lesson language. The API saves each student's recent lessons in MySQL. In local development, the API loads `OPENAI_API_KEY` from the ignored `target-exam-backend-/.env.local` file. In production, inject the key through the deployment environment.
 
 ## 8. Importing legacy questions
 
@@ -132,9 +142,9 @@ eligibility/review workflow.
 ## 9. Project layout
 
 ```
-backend/    NestJS API — one module per domain (auth, users, catalog, test-series,
+target-exam-backend-/    Express API — domain controllers and services (auth, users, catalog, test-series,
             tests, questions, attempts, notes, videos, blogs, current-affairs,
-            batches, coins, coupons, payments), Prisma schema + seed in backend/prisma/
+            batches, coins, coupons, payments), Prisma schema and migrations in prisma/
 frontend/   Student-facing Next.js app, locale-prefixed routes (/en, /hi)
 admin/      Admin console — separate Next.js app, English-only UI, ADMIN-role gated
 legacy-static/   The original static HTML/CSS/JS prototype, kept for reference
@@ -142,11 +152,11 @@ legacy-static/   The original static HTML/CSS/JS prototype, kept for reference
 
 ## 10. Notes on the test engine
 
-Scoring, timers and negative marking are computed entirely server-side in `backend/src/attempts/attempts.service.ts`. The client sends only which option a student selected; the server independently looks up the correct option and computes marks — a tampered or forged `score`/`isCorrect` field in a request body is silently stripped by the global `ValidationPipe` (`whitelist: true`) before it ever reaches the service layer, since the DTOs for that endpoint don't declare those fields. A scheduled job auto-submits any attempt whose time has expired.
+The API computes scoring, timers and negative marking in `target-exam-backend-/src/attempts/attempts.service.js`. It looks up the correct options in MySQL and computes marks from the student's selected options. Scheduled jobs auto-submit expired attempts, release expired slot reservations, sweep live-test state, and deliver due notification reminders.
 
 ## 11. Deployment (outline)
 
 - **Database**: run `npm run prisma:deploy -w backend` against your production MySQL instance (this applies migrations without needing shadow-database privileges).
-- **Backend**: build with `npm run build:backend`, run `node backend/dist/main.js` behind a process manager (pm2/systemd) or containerize it; set real `JWT_*` secrets, `RAZORPAY_*` keys, `CORS_ORIGINS` (your deployed frontend/admin origins), and `NODE_ENV=production`.
+- **Backend**: prepare with `npm run build:backend` and run `npm run start:prod -w backend` behind a process manager or in a container. Set production `JWT_*` secrets, `RAZORPAY_*` keys, `CORS_ORIGINS` and `NODE_ENV=production`.
 - **Frontend/Admin**: `npm run build:frontend` / `npm run build:admin`, then deploy the standard Next.js output (Vercel, or `next start` behind a reverse proxy). Point `NEXT_PUBLIC_API_URL` / `NEXT_PUBLIC_ADMIN_API_URL` at your deployed backend origin.
 - Put all three services behind HTTPS; the refresh-token cookie is marked `secure` automatically when `NODE_ENV=production`.

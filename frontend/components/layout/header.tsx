@@ -8,7 +8,7 @@ import Logo from '@/public/logo.png';
 import { LanguageSwitcher } from './language-switcher';
 import { NotificationBell } from './notification-bell';
 import { MobileNav } from './mobile-nav';
-import { Button} from '@/components/ui/button';
+import { Button } from '@/components/ui/button';
 import Image from 'next/image';
 import {
   DropdownMenu,
@@ -38,10 +38,10 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
+    <header className="sticky top-0 z-40 border-b border-border border-t-2 border-t-accent bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container flex h-16 items-center justify-between gap-4">
         <Link href="/" className="shrink-0">
-          <Image src={Logo} alt="Target ExamTak" width={90} height={90} className="h-13 w-13 object-contain" />
+          <Image src={Logo} alt="Target ExamTak" width={56} height={56} priority className="size-14 object-contain" />
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">

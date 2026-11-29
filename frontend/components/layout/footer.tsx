@@ -13,10 +13,9 @@ export function Footer() {
   return (
     <footer className="mt-16 border-t border-border bg-secondary/40">
       <div className="container grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
-        <div>
-          
-          <Image src={Logo} alt="Target ExamTak" width={90} height={90} className="h-13 w-13 object-contain" />
-        </div>
+        <Link href="/" className="w-fit self-start">
+          <Image src={Logo} alt="Target ExamTak" width={96} height={96} className="size-24 object-contain" />
+        </Link>
 
         <div>
           <h4 className="mb-3 text-sm font-semibold">{t('quickLinks')}</h4>
@@ -42,14 +41,13 @@ export function Footer() {
           <h4 className="mb-3 text-sm font-semibold">{t('contactUs')}</h4>
           <ul className="space-y-2 text-sm text-muted-foreground">
             <li>Patna, Bihar</li>
-            <li>+91 91359 04639</li>
-            <li>support@testmela.com</li>
+            <li><a href="tel:+919135904639" className="hover:text-foreground">+91 91359 04639</a></li>
           </ul>
         </div>
       </div>
 
       <div className="border-t border-border py-4 text-center text-xs text-muted-foreground">
-        © {year} Test Mela. {t('rightsReserved')}
+        © {year} Target ExamTak. {t('rightsReserved')}
       </div>
     </footer>
   );

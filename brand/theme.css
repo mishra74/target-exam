@@ -1,0 +1,32 @@
+:root {
+  /* Target ExamTak navy, gold, and red from the supplied logo. */
+  --brand-navy: 216 77% 25%;
+  --brand-gold: 43 90% 51%;
+  --brand-red: 0 76% 39%;
+
+  --background: 43 36% 98%;
+  --foreground: 218 52% 13%;
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--brand-navy);
+  --primary-foreground: 0 0% 100%;
+  --secondary: 214 39% 93%;
+  --secondary-foreground: var(--brand-navy);
+  --muted: 214 29% 94%;
+  --muted-foreground: 217 19% 36%;
+  --accent: var(--brand-gold);
+  --accent-foreground: var(--foreground);
+  --destructive: var(--brand-red);
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 69% 28%;
+  --success-foreground: 0 0% 100%;
+  --warning: var(--brand-gold);
+  --warning-foreground: var(--foreground);
+
+  --border: 215 28% 86%;
+  --input: var(--border);
+  --ring: var(--brand-navy);
+}

@@ -7,6 +7,7 @@ import { notFound } from 'next/navigation';
 import { Toaster } from 'sonner';
 import { routing } from '@/i18n/routing';
 import { AuthProvider } from '@/hooks/use-auth';
+import '../../../brand/theme.css';
 import '../globals.css';
 
 const fontSans = Plus_Jakarta_Sans({
@@ -26,10 +27,10 @@ export function generateStaticParams() {
 }
 
 export const metadata: Metadata = {
-  title: { default: 'Test Mela — UPSC & Competitive Exam Preparation', template: '%s | Test Mela' },
+  title: { default: 'Target ExamTak — UPSC & Competitive Exam Preparation', template: '%s | Target ExamTak' },
   description:
     'Test series, notes, current affairs and video lectures for UPSC, BPSC and competitive exam aspirants — in English and Hindi.',
-  icons: { icon: '/favicon.svg' },
+  icons: { icon: '/logo.png' },
 };
 
 export default async function LocaleLayout({
