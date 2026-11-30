@@ -27,6 +27,7 @@ const NAV_LINKS = [
   { href: '/typing', key: 'typing' },
   { href: '/tutor', key: 'tutor' },
   { href: '/live-tests', key: 'liveTests' },
+  { href: '/live-streams', key: 'liveStreams' },
   { href: '/current-affairs', key: 'currentAffairs' },
   { href: '/notes', key: 'notes' },
   { href: '/performance', key: 'performance' },
@@ -44,7 +45,7 @@ export function Header() {
           <Image src={Logo} alt="Target ExamTak" width={56} height={56} priority className="size-14 object-contain" />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex">
+        <nav className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (
             <Button key={link.href} variant="ghost" size="sm" asChild>
               <Link href={link.href}>{t(link.key)}</Link>
@@ -105,7 +106,7 @@ export function Header() {
 
           <button
             type="button"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-secondary lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full hover:bg-secondary xl:hidden"
             onClick={() => setMobileOpen(true)}
             aria-label={t('menu')}
           >

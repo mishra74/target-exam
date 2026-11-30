@@ -25,6 +25,23 @@
     "enrolled": "Enrolled",
     "locked": "Locked"
   },
+  "liveStreams": {
+    "title": "Live streams",
+    "subtitle": "Watch live classes and upcoming broadcasts.",
+    "LIVE": "Live now",
+    "SCHEDULED": "Scheduled",
+    "ENDED": "Ended",
+    "empty": "No broadcasts have been published yet.",
+    "view": "View broadcast",
+    "watch": "Watch live",
+    "back": "All live streams",
+    "waiting": "The broadcast has not started. This page will update automatically.",
+    "ended": "This broadcast has ended.",
+    "removed": "This broadcast is no longer available.",
+    "fallback": "Watch on YouTube",
+    "playbackError": "The stream could not play. Check your connection and try again.",
+    "retry": "Reload player"
+  },
   "home": {
     "heroTitle": "Crack UPSC & State PCS with confidence",
     "heroSubtitle": "Bilingual test series, daily current affairs and expert notes — built for serious aspirants.",
@@ -49,6 +66,7 @@
     "typing": "Typing Tests",
     "tutor": "AI Tutor",
     "liveTests": "Live Tests",
+    "liveStreams": "Live Streams",
     "currentAffairs": "Current Affairs",
     "notes": "Notes",
     "performance": "Performance",
