@@ -31,6 +31,7 @@ const NAV = [
   { href: '/test-series', label: 'Test Series', icon: BookOpen },
   { href: '/batches', label: 'Batches', icon: Users },
   { href: '/live-tests', label: 'Live Tests', icon: Radio },
+  { href: '/live-streams', label: 'Live Streams', icon: Video },
   { href: '/subscriptions', label: 'Subscriptions', icon: GraduationCap },
   { href: '/notifications', label: 'Notification Rules', icon: Bell },
   { href: '/content/notes', label: 'Notes', icon: FileText },
